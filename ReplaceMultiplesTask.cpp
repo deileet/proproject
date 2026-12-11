@@ -15,7 +15,7 @@ miit::algebra::ReplaceMultiplesTask::ReplaceMultiplesTask(
 /**
  * @details Готовая матрица просто передаётся базовому конструктору.
  */
-miit::algebra::ReplaceMultiplesTask::ReplaceMultiplesTask(Matrix<int> source, Generator& gen)
+miit::algebra::ReplaceMultiplesTask::ReplaceMultiplesTask(Matrix<int> source, const Generator& gen)
     : Exercise(std::move(source), gen)
 {
 }
