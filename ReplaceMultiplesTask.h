@@ -21,7 +21,7 @@ namespace miit::algebra
          * @param columnCount Количество столбцов
          * @param gen Генератор для первичного заполнения матрицы
          */
-        ReplaceMultiplesTask(const std::size_t rowCount, const std::size_t columnCount, Generator& gen);
+        ReplaceMultiplesTask(const std::size_t rowCount, const std::size_t columnCount, const Generator& gen);
 
         /**
          * @brief Конструктор из готовой матрицы
