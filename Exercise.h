@@ -32,7 +32,7 @@ namespace miit::algebra
          * @param gen Генератор значений (ссылка на существующий объект, не копия)
          * @details Сначала создаётся матрица, затем вызывается matrix.fill(generator)
          */
-        Exercise(const std::size_t rowCount, const std::size_t columnCount, Generator& gen)
+        Exercise(const std::size_t rowCount, const std::size_t columnCount, const Generator& gen)
             : matrix(rowCount, columnCount), generator(gen)
         {
             this->matrix.fill(this->generator);
