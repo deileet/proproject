@@ -153,7 +153,7 @@ namespace miit::algebra
          * @details Обход идёт построчно: строка за строкой, внутри строки слева направо.
          * Результат приводится к типу T через static_cast.
          */
-        void fill(Generator& generator)
+        void fill(const Generator& generator)
         {
             for (auto& row : this->data)
             {
