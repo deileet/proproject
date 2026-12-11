@@ -14,7 +14,7 @@ using namespace miit::library;
 /**
  * @brief Точка входа в демонстрационную программу
  * @return 0 при успешном завершении
- * @details Сначала создаются данные, затем коллекция базового типа для
+ * @details Сначала создаются данные, затем коллекция указателей на базовый тип для
  * демонстрации полиморфизма, после чего показываются все 5 заданий варианта
  */
 int main()
@@ -40,8 +40,8 @@ int main()
         Magazine(202, "Технологии и мы", "Питер", 2025, 7, "Информатика")
     };
 
-    // Коллекция базового типа, заполненная объектами типов-наследников.
-    // unique_ptr нужен, потому что Publication абстрактный и хранить объекты
+    // Коллекция умных указателей на базовый тип, указывающих на объекты типов-наследников.
+    // unique_ptr нужен, потому что Publication абстрактный и создавать его объекты
     // напрямую нельзя; указатель обеспечивает виртуальный вызов методов.
     std::vector<std::unique_ptr<Publication>> publications;
     for (const Book& book : books)
@@ -53,7 +53,7 @@ int main()
         publications.push_back(std::make_unique<Magazine>(magazine));
     }
 
-    std::cout << "=== Коллекция объектов базового типа Publication ===\n";
+    std::cout << "=== Коллекция указателей на базовый тип Publication ===\n";
     for (const std::unique_ptr<Publication>& item : publications)
     {
         std::cout << item->getKind() << ": " << item->getTitle()
