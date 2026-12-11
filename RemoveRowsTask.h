@@ -21,14 +21,14 @@ namespace miit::algebra
          * @param columnCount Количество столбцов
          * @param gen Генератор для первичного заполнения матрицы
          */
-        RemoveRowsTask(const std::size_t rowCount, const std::size_t columnCount, Generator& gen);
+        RemoveRowsTask(const std::size_t rowCount, const std::size_t columnCount, const Generator& gen);
 
         /**
          * @brief Конструктор из готовой матрицы
          * @param source Матрица, с которой нужно работать
          * @param gen Генератор (для единообразия с базовым классом)
          */
-        RemoveRowsTask(Matrix<int> source, Generator& gen);
+        RemoveRowsTask(Matrix<int> source, const Generator& gen);
 
         /**
          * @brief Удалить подходящие строки
