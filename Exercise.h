@@ -22,7 +22,7 @@ namespace miit::algebra
         Matrix<int> matrix;
 
         /** @brief Ссылка на генератор, использованный при заполнении матрицы */
-        Generator& generator;
+        const Generator& generator;
 
     public:
         /**
@@ -46,7 +46,7 @@ namespace miit::algebra
          * а не с результатом первого задания. Это делает два пункта варианта
          * независимыми, как и требует условие.
          */
-        Exercise(Matrix<int> source, Generator& gen)
+        Exercise(Matrix<int> source, const Generator& gen)
             : matrix(std::move(source)), generator(gen)
         {
         }
