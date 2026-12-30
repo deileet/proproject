@@ -11,8 +11,8 @@ namespace miit::algebra
     /**
      * @brief Базовый абстрактный класс задания
      *
-     * Агрегирует (содержит в себе) матрицу и генератор. В конструкторе
-     * сразу создаётся матрица нужного размера и заполняется через генератор.
+     * Содержит матрицу. В конструкторе сразу создаётся матрица нужного размера
+     * и заполняется через переданный генератор.
      * Конкретные задания переопределяют solve().
      */
     class Exercise
@@ -21,33 +21,29 @@ namespace miit::algebra
         /** @brief Матрица, с которой работает задание */
         Matrix<int> matrix;
 
-        /** @brief Ссылка на генератор, использованный при заполнении матрицы */
-        const Generator& generator;
-
     public:
         /**
          * @brief Конструктор
          * @param rowCount Количество строк матрицы
          * @param columnCount Количество столбцов матрицы
-         * @param gen Генератор значений (ссылка на существующий объект, не копия)
-         * @details Сначала создаётся матрица, затем вызывается matrix.fill(generator)
+         * @param gen Генератор значений (ссылка на объект производного класса)
+         * @details Сначала создаётся матрица, затем вызывается matrix.fill(gen)
          */
         Exercise(const std::size_t rowCount, const std::size_t columnCount, const Generator& gen)
-            : matrix(rowCount, columnCount), generator(gen)
+            : matrix(rowCount, columnCount)
         {
-            this->matrix.fill(this->generator);
+            this->matrix.fill(gen);
         }
 
         /**
          * @brief Конструктор из уже готовой матрицы
          * @param source Готовая матрица; она перемещается во внутреннее поле
-         * @param gen Генератор (сохраняется для единообразия всех заданий)
          * @details Нужен, чтобы второе задание работало с ИСХОДНОЙ матрицей,
          * а не с результатом первого задания. Это делает два пункта варианта
          * независимыми, как и требует условие.
          */
-        Exercise(Matrix<int> source, const Generator& gen)
-            : matrix(std::move(source)), generator(gen)
+        explicit Exercise(Matrix<int> source)
+            : matrix(std::move(source))
         {
         }
 
