@@ -8,7 +8,7 @@
  * который создаст и заполнит матрицу.
  */
 miit::algebra::RemoveRowsTask::RemoveRowsTask(
-    const std::size_t rowCount, const std::size_t columnCount, Generator& gen)
+    const std::size_t rowCount, const std::size_t columnCount, const Generator& gen)
     : Exercise(rowCount, columnCount, gen)
 {
 }
@@ -17,8 +17,8 @@ miit::algebra::RemoveRowsTask::RemoveRowsTask(
  * @details Готовая матрица передаётся базовому конструктору без повторного
  * заполнения генератором. Так второй пункт варианта работает с исходными данными.
  */
-miit::algebra::RemoveRowsTask::RemoveRowsTask(Matrix<int> source, Generator& gen)
-    : Exercise(std::move(source), gen)
+miit::algebra::RemoveRowsTask::RemoveRowsTask(Matrix<int> source)
+    : Exercise(std::move(source))
 {
 }
 
