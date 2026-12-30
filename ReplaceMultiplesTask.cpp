@@ -7,7 +7,7 @@
  * который создаст и заполнит матрицу.
  */
 miit::algebra::ReplaceMultiplesTask::ReplaceMultiplesTask(
-    const std::size_t rowCount, const std::size_t columnCount, Generator& gen)
+    const std::size_t rowCount, const std::size_t columnCount, const Generator& gen)
     : Exercise(rowCount, columnCount, gen)
 {
 }
@@ -15,8 +15,8 @@ miit::algebra::ReplaceMultiplesTask::ReplaceMultiplesTask(
 /**
  * @details Готовая матрица просто передаётся базовому конструктору.
  */
-miit::algebra::ReplaceMultiplesTask::ReplaceMultiplesTask(Matrix<int> source, const Generator& gen)
-    : Exercise(std::move(source), gen)
+miit::algebra::ReplaceMultiplesTask::ReplaceMultiplesTask(Matrix<int> source)
+    : Exercise(std::move(source))
 {
 }
 
