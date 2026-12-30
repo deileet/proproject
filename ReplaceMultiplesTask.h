@@ -26,9 +26,8 @@ namespace miit::algebra
         /**
          * @brief Конструктор из готовой матрицы
          * @param source Матрица, с которой нужно работать
-         * @param gen Генератор (для единообразия с базовым классом)
          */
-        ReplaceMultiplesTask(Matrix<int> source, const Generator& gen);
+        explicit ReplaceMultiplesTask(Matrix<int> source);
 
         /**
          * @brief Заменить кратные трём элементы нулями
