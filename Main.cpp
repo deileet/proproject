@@ -1,6 +1,5 @@
 #include <cstddef>
 #include <iostream>
-#include <memory>
 #include <vector>
 
 #include "Book.h"
@@ -11,11 +10,25 @@
 
 using namespace miit::library;
 
+namespace
+{
+    /**
+     * @brief Вывести общие сведения об издании через интерфейс базового класса
+     * @param item Ссылка на объект производного класса (Book или Magazine)
+     */
+    void printPublication(const Publication& item)
+    {
+        std::cout << item.getKind() << ": " << item.getTitle()
+                  << " (" << item.getPublisher() << ", " << item.getPublicationYear() << ")\n";
+    }
+}
+
 /**
  * @brief Точка входа в демонстрационную программу
  * @return 0 при успешном завершении
- * @details Сначала создаются данные, затем коллекция указателей на базовый тип для
- * демонстрации полиморфизма, после чего показываются все 5 заданий варианта
+ * @details Сначала создаются конкретные издания (Book и Magazine), затем они
+ * выводятся через общий базовый интерфейс Publication, после чего показываются
+ * все 5 заданий варианта
  */
 int main()
 {
@@ -40,24 +53,14 @@ int main()
         Magazine(202, "Технологии и мы", "Питер", 2025, 7, "Информатика")
     };
 
-    // Коллекция умных указателей на базовый тип, указывающих на объекты типов-наследников.
-    // unique_ptr нужен, потому что Publication абстрактный и создавать его объекты
-    // напрямую нельзя; указатель обеспечивает виртуальный вызов методов.
-    std::vector<std::unique_ptr<Publication>> publications;
+    std::cout << "=== Вывод изданий через базовый интерфейс Publication ===\n";
     for (const Book& book : books)
     {
-        publications.push_back(std::make_unique<Book>(book));
+        printPublication(book);
     }
     for (const Magazine& magazine : magazines)
     {
-        publications.push_back(std::make_unique<Magazine>(magazine));
-    }
-
-    std::cout << "=== Коллекция указателей на базовый тип Publication ===\n";
-    for (const std::unique_ptr<Publication>& item : publications)
-    {
-        std::cout << item->getKind() << ": " << item->getTitle()
-                  << " (" << item->getPublisher() << ", " << item->getPublicationYear() << ")\n";
+        printPublication(magazine);
     }
 
     /** @brief Библиотека и места на полке для каждой из четырёх книг */
