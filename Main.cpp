@@ -83,8 +83,8 @@ int main()
     std::cout << "Количество столбцов: ";
     std::cin >> columns;
 
-    std::unique_ptr<const Generator> generator = createGenerator();
-    
+    const auto generator = createGenerator();
+
     if (!generator)
     {
         return 1;
@@ -97,7 +97,7 @@ int main()
     const Matrix<int> originalMatrix = firstTask.getMatrix();
 
     // Второй объект работает с копией исходной матрицы, а не с результатом первого.
-    RemoveRowsTask secondTask(originalMatrix, *generator);
+    RemoveRowsTask secondTask(originalMatrix);
 
     std::cout << "\n=== Задание 1. Кратные трём заменить нулями ===\n";
     std::cout << "Исходная матрица:\n" << originalMatrix << "\n";
