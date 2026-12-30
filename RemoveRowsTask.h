@@ -26,9 +26,8 @@ namespace miit::algebra
         /**
          * @brief Конструктор из готовой матрицы
          * @param source Матрица, с которой нужно работать
-         * @param gen Генератор (для единообразия с базовым классом)
          */
-        RemoveRowsTask(Matrix<int> source, const Generator& gen);
+        explicit RemoveRowsTask(Matrix<int> source);
 
         /**
          * @brief Удалить подходящие строки
